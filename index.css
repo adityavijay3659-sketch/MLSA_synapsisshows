@@ -1,0 +1,112 @@
+body {
+    background-color: #030b17;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5%;
+    align-items: center;
+    background: #030b17;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { font-size: 38px; font-weight: 800; letter-spacing: -1.5px; cursor: pointer; }
+.logo span { color: #00d2ff; text-shadow: 0 0 10px rgba(0, 210, 255, 0.5); }
+
+.search-container { position: relative; flex-grow: 0.6; max-width: 700px; margin: 0 40px; }
+
+#movieSearch {
+    background: #192133;
+    border: 2px solid transparent;
+    padding: 15px 25px;
+    border-radius: 10px;
+    color: white;
+    width: 100%;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#movieSearch:focus { border-color: #00d2ff; box-shadow: 0 0 15px rgba(0, 210, 255, 0.3); }
+
+#clearSearch { 
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%); 
+    cursor: pointer; font-size: 24px; color: #888; display: none; 
+}
+
+.search-dropdown {
+    position: absolute; top: 65px; left: 0; width: 100%;
+    background: #192133; border-radius: 12px; z-index: 1100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+.search-item { display: flex; align-items: center; padding: 10px 20px; cursor: pointer; }
+.search-item img { width: 40px; height: 55px; border-radius: 4px; margin-right: 15px; object-fit: cover; }
+
+.category-wrapper { display: flex; justify-content: center; padding: 10px 0 30px 0; }
+.category-bar { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+.category-bar::-webkit-scrollbar { display: none; }
+
+.cat-btn {
+    background: #192133; color: #fff; border: none; padding: 10px 25px; 
+    border-radius: 25px; cursor: pointer; font-weight: 600; transition: 0.3s;
+}
+.cat-btn.active, .cat-btn:hover { background: #fff; color: #030b17; box-shadow: 0 0 15px rgba(255, 255, 255, 0.4); }
+
+#homeView, #genreView { animation: fadeIn 0.5s ease-in-out; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slideshow-container {
+    width: 90%; margin: 20px auto; aspect-ratio: 16 / 9; max-height: 800px;
+    position: relative; border-radius: 20px; overflow: hidden; background: #000;
+}
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slide-text { position: absolute; bottom: 25px; left: 40px; font-size: 30px; font-weight: 800; text-shadow: 2px 4px 10px black; }
+
+.section-title { padding: 30px 5% 10px; font-size: 24px; color: #e1e1e1; }
+.movie-row {
+    display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 20px; 
+    padding: 10px 5% 40px; scrollbar-width: none;
+}
+.movie-row::-webkit-scrollbar { display: none; }
+
+.movie-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 30px; padding: 20px 5%;
+}
+
+.movie-card { flex: 0 0 auto; width: 180px; transition: 0.4s ease; cursor: pointer; }
+.movie-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 12px; }
+.movie-card:hover { transform: scale(1.08); z-index: 10; box-shadow: 0 0 25px rgba(0, 210, 255, 0.6); }
+
+.genre-header { display: flex; align-items: center; gap: 20px; padding: 20px 5%; }
+.back-btn { 
+    background: #192133; color: white; border: 1px solid #00d2ff; 
+    padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: 0.3s;
+}
+.back-btn:hover { background: #00d2ff; color: #030b17; }
+
+.pagination-container {
+    display: flex; justify-content: center; align-items: center; 
+    gap: 30px; margin: 50px 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);
+}
+.nav-btn {
+    background: #00d2ff; color: #030b17; border: none; padding: 12px 35px; 
+    border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.3s;
+}
+.nav-btn:disabled { background: #192133; color: #555; cursor: not-allowed; }
+
+.footer {
+    text-align: center; padding: 50px 20px; background: #020810;
+    margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer p { margin: 5px 0; color: #666; font-size: 14px; }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamShow | OTT</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SYNAPSIS <span>Show</span></div>
+        <div class="search-container">
+            <input type="text" id="movieSearch" placeholder="Search movies..." onkeyup="liveSearch()">
+            <span id="clearSearch" onclick="clearInput()">&times;</span>
+            <div id="searchResults" class="search-dropdown"></div>
+        </div>
+    </nav>
+    <div class="category-bar">
+    <button class="cat-btn active" onclick="filterCategory('All')">All</button>
+    <button class="cat-btn" onclick="filterCategory('Anime')">Anime</button>
+    <button class="cat-btn" onclick="filterCategory('Action')">Action</button>
+    <button class="cat-btn" onclick="filterCategory('Fantasy')">Fantasy</button>
+    <button class="cat-btn" onclick="filterCategory('Drama')">Drama</button>
+</div>
+
+    <div class="slideshow-container">
+        
+        <div class="slide fade">
+            <img src="https://images5.alphacoders.com/744/744908.jpg" style="width:100%">
+            <div class="slide-text">Your Name (Kimi no Na wa)</div>
+        </div>
+        <div class="slide fade">
+            <img src="https://images5.alphacoders.com/126/1262882.jpg" style="width:100%">
+            <div class="slide-text">Jujutsu Kaisen: Season 2</div>
+        </div>
+        <div class="slide fade">
+            <img src="https://images3.alphacoders.com/114/1142445.png" style="width:100%">
+            <div class="slide-text">Demon Slayer: Mugen Train</div>
+        </div>
+        <div class="slide fade">
+            <img src="https://images3.alphacoders.com/112/1129065.jpg" style="width:100%">
+            <div class="slide-text">Harry Potter</div>
+        </div>
+         <div class="slide fade">
+            <img src="https://images4.alphacoders.com/113/thumb-1920-1133355.png" style="width:100%">
+            <div class="slide-text">Horimiya</div>
+        </div> 
+         <div class="slide fade">
+            <img src="https://wallpaperswide.com/download/batman_the_dark_knight_3-wallpaper-2560x1440.jpg" style="width:100%">
+            <div class="slide-text">The Dark Knight</div>
+        </div>
+        <div class="slide fade">
+            <img src="https://i.pinimg.com/736x/18/f4/7c/18f47c440d348cd476676f9db23a54fd.jpg" style="width:100%">
+            <div class="slide-text">Spider-Man: No Way Home</div>
+        </div>
+        </div>
+
+    
+    <div class="movie-grid" id="movieGrid">
+        </div>
+        <div id="movieGrid"></div>
+
+        <div id="homeView">
+    <div id="movieGrid"></div>
+</div>
+
+<div id="genreView" style="display: none;">
+    <div class="genre-header">
+        <button onclick="showHome()" class="back-btn">← Back to Home</button>
+        <h2 id="genreTitle">Category Name</h2>
+    </div>
+    
+    <div id="genreGrid" class="movie-grid">
+        </div>
+
+    <div class="pagination-container">
+        <button id="prevPage" class="nav-btn" onclick="changePage(-1)">Previous</button>
+        <span id="pageNumber">Page 1</span>
+        <button id="nextPage" class="nav-btn" onclick="changePage(1)">Next</button>
+    </div>
+</div>
+
+    <footer class="footer"><center>
+        <p>&copy; 2026 Synapsis Show. All Rights Reserved.</p>
+        <p>Created with ❤️ by Aditya | B.Tech CSE (AI/ML)</p>
+        </center>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
